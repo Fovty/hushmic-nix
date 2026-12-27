@@ -58,16 +58,16 @@ let
 in
 rustPlatform.buildRustPackage rec {
   pname = "hushmic";
-  version = "1.1.0";
+  version = "1.1.1";
 
   src = fetchFromGitHub {
     owner = "Fovty";
     repo = "hushmic";
     tag = "v${version}";
-    hash = "sha256-x8hNIhFYbFU3AGD2gwN8XJGIvYNSXF+mfpYNIkJHjJ8=";
+    hash = "sha256-WyFqbM2iYL01e4TIMhCvO9U9jt2BbYBnOuxkfTvBRcg=";
   };
 
-  cargoHash = "sha256-Vt/+Xe6WwvVEWkUNLYCz6R0hpZhbJHFsaRWTTLHUH3c=";
+  cargoHash = "sha256-uI9oaKpouSXP5fq6OVg2V6x4x+k1BF+jt1vfSSfQyRI=";
 
   nativeBuildInputs = [ makeWrapper patchelf pkg-config ];
   buildInputs = [ onnxruntime libopus ] ++ guiLibs;
@@ -81,7 +81,7 @@ rustPlatform.buildRustPackage rec {
   # /usr/bin:/bin, where the build sandbox has no sleep or mv; they run on
   # real distributions in HushMic's own CI.
   cargoTestFlags = [ "--lib" "--bins" ];
-  # Three of them read WAV fixtures that the v1.1.0 source does not carry;
+  # Three of them read WAV fixtures that the v1.1.1 source does not carry;
   # two need what the build sandbox has not (/etc/hostname, starting the
   # test binary again through /proc/self/exe).
   checkFlags = [
